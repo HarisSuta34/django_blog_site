@@ -1,0 +1,22 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title%}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static "app.css" %}"/>
+  {% block css_styles %}{% endblock %}
+</head>
+<body>
+  <header id="main-navigation">
+    <h1><a href="{% url "starting-page" %}">Haris's Blog</a></h1> <!--doing similar job as 'include' but this will not be changed so better to use it here for all html files--> 
+    <nav>
+      <a href="{% url "posts-page" %}">All Posts</a>
+    </nav>
+  </header>
+  {% block content %}
+  {% endblock %}
+</body>
+</html>

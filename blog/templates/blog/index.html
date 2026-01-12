@@ -1,0 +1,52 @@
+{% extends "base.html" %} # for this to work we have to add it in main folder setting file in templates
+{% load static %}
+
+
+
+
+{% block title %}
+  My Blog
+{% endblock %}
+
+{% block css_styles %}
+  <link rel="stylesheet" href="{% static "blog/post.css" %}" />
+  <link rel="stylesheet" href="{% static 'blog/index.css' %}"/>
+{% endblock %}
+
+{% block content %}
+  
+
+  <section id="welcome">
+    <header>
+      <img src="{% static 'blog/images/suta.jpg' %}" alt="Haris - author of this blog"/>
+      <h2>Haris's Blog</h2>
+    </header>
+    <p>Hi, I am Haris and I love to blog about tech and the world!</p>
+  </section>
+
+  <section id="latest-posts">
+    <h2>My Latest Posts</h2>
+
+    <ul>
+      {% for post in posts %}
+        {% include "blog/includes/post.html" %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="about">
+    <h2>What I Do</h2>
+    <p>
+      I love programming, I love to help others and 
+      I enjoy exploring new technologies in general!
+    </p>
+    <p>
+      My goal is to keep on growing as a developer and 
+      if I could help you do the same I would be very happy!
+    </p>
+
+
+        
+
+
+{% endblock %}
